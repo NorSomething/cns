@@ -1,2 +1,4 @@
 CompileFlags:
-  Add: [-Iinclude]
+  # CMake generates the authoritative flags, including the absolute include path
+  # and the C++17 standard, in build/compile_commands.json.
+  CompilationDatabase: build

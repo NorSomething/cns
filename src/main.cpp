@@ -2,6 +2,7 @@
 
 #include "lexer.hpp"
 #include "parser.hpp"
+#include "ast_printer.hpp"
 
 #include <fstream>
 #include <iostream>
@@ -87,6 +88,10 @@ int main(int argc, char* argv[]) {
         std::cout << "\nParsing successful!\n";
         std::cout << "Top-level declarations: "
                   << ast.declarations.size() << '\n';
+
+        cns::ast_printer printer;
+        printer.print(ast);
+
     } catch (const cns::LexError &error) {
         std::cerr
             << argv[1] << ":"
