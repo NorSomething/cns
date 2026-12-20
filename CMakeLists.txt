@@ -15,6 +15,7 @@ add_executable(cns
     src/lexer.cpp
     src/parser.cpp
     src/ast_printer.cpp
+    src/code_gen.cpp
 )
 
 target_include_directories(cns PRIVATE include)

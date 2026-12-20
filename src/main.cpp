@@ -3,6 +3,7 @@
 #include "lexer.hpp"
 #include "parser.hpp"
 #include "ast_printer.hpp"
+#include "code_gen.hpp"
 
 #include <fstream>
 #include <iostream>
@@ -91,6 +92,11 @@ int main(int argc, char* argv[]) {
 
         cns::ast_printer printer;
         printer.print(ast);
+
+        cns::code_generator generator;
+        std::string generatedC = generator.generate(ast);
+
+        std::cout << generatedC;
 
     } catch (const cns::LexError &error) {
         std::cerr
