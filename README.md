@@ -1,6 +1,6 @@
 # cns
 
-`cns` is a small transpiler written in C++ for experimenting with a C-like language that supports namespaces. It reads a `.cns` source file, tokenizes and parses it, then prints generated C code.
+`cns` is a small transpiler written in C++ for experimenting with a C-like language that supports namespaces. It reads a `.cns` source file, tokenizes and parses it, then writes the generated C code to a `.C` file next to the source file.
 
 Main goal was to have C with namespaces. 
 
@@ -26,7 +26,7 @@ int main() {
 }
 ```
 
-Running `./build/cns test.cns` prints the tokens and AST, followed by this generated code:
+Running `./build/cns test.cns` prints the tokens and AST, then writes this generated code to `test.C`:
 
 ```c
 int cns_Math__add(int a, int b);
@@ -52,9 +52,10 @@ Run it with a `.cns` file:
 
 ```sh
 ./build/cns test.cns
+# Writes generated C code to test.C
 ```
 
-The program prints tokens, a parse summary and AST, and the generated code to standard output. See [`test.cns`](test.cns) for a small example.
+The program prints tokens, a parse summary and AST, and reports the output file path. The `.C` output uses the same basename and directory as the input file. See [`test.cns`](test.cns) for a small example.
 
 ## TODO
 

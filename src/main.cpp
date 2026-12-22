@@ -8,6 +8,7 @@
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <filesystem>
 
 const char* tokenName(cns::token_type type) {
     using T = cns::token_type;
@@ -96,7 +97,22 @@ int main(int argc, char* argv[]) {
         cns::code_generator generator;
         std::string generatedC = generator.generate(ast);
 
-        std::cout << generatedC;
+        std::filesystem::path outputPath = argv[1];
+        outputPath.replace_extension(".C");
+
+        std::ofstream outputFile(outputPath);
+        if (!outputFile) {
+            std::cerr << "Could not write output file: " << outputPath << '\n';
+            return 1;
+        }
+
+        outputFile << generatedC;
+        if (!outputFile) {
+            std::cerr << "Failed while writing output file: " << outputPath << '\n';
+            return 1;
+        }
+
+        std::cout << "Generated C code written to " << outputPath << '\n';
 
     } catch (const cns::LexError &error) {
         std::cerr
